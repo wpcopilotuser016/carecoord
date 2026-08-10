@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  carecoord:
+    build: .
+    container_name: carecoord-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - LLMGW_API_KEY=${LLMGW_API_KEY:-}
+      - LLMGW_BASE_URL=${LLMGW_BASE_URL:-https://llmgw-wp.tekstac.com}
+      - LLMGW_MODEL=${LLMGW_MODEL:-global.anthropic.claude-sonnet-4-6}
+      - SECRET_KEY=${SECRET_KEY:-carecoord-change-in-production}
+      - DATABASE_URL=sqlite:////app/data/carecoord.db
+    volumes:
+      - carecoord_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  carecoord_data:

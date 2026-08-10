@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CareCoord — Referral Management</title>
+  <link rel="stylesheet" href="/app/css/app.css" />
+</head>
+<body>
+  <!-- Login screen -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-box">
+      <div class="brand-hero">
+        <div class="brand-mark-lg">CC</div>
+        <h1>CareCoord</h1>
+        <p>Intelligent Referral Management Platform</p>
+      </div>
+      <form id="login-form">
+        <label>Username
+          <input id="login-username" type="text" placeholder="e.g. coordinator" autocomplete="username" required />
+        </label>
+        <label>Password
+          <input id="login-password" type="password" placeholder="Password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="btn-primary btn-full">Sign in</button>
+        <div id="login-error" class="form-error hidden"></div>
+      </form>
+      <div class="role-hints">
+        <div class="role-hints-title">Demo accounts</div>
+        <div class="role-grid">
+          <span onclick="fillLogin('coordinator','coordinator123')">coordinator</span>
+          <span onclick="fillLogin('provider','provider123')">provider</span>
+          <span onclick="fillLogin('patient','patient123')">patient</span>
+          <span onclick="fillLogin('admin','admin123')">admin</span>
+          <span onclick="fillLogin('specialist','specialist123')">specialist</span>
+          <span onclick="fillLogin('payer','payer123')">payer</span>
+          <span onclick="fillLogin('auditor','auditor123')">auditor</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App shell -->
+  <div id="shell" class="shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CC</div>
+        <span>CareCoord</span>
+      </div>
+      <nav id="nav" class="nav"></nav>
+      <div id="health-dot" class="health-dot">● Checking…</div>
+      <div id="user-card" class="user-card"></div>
+    </aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar">
+        <button id="menu-btn" class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <span id="page-title" class="page-title">Dashboard</span>
+        <div id="topbar-actions"></div>
+      </header>
+      <main id="view" class="view"></main>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+
+  <script type="module" src="/app/js/app.js"></script>
+  <script>
+    function fillLogin(u, p) {
+      document.getElementById('login-username').value = u;
+      document.getElementById('login-password').value = p;
+    }
+    function toggleSidebar() {
+      document.getElementById('shell').classList.toggle('nav-open');
+    }
+  </script>
+</body>
+</html>
